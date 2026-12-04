@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vizhai Nilam — Independent app developer</title>
+<meta name="description" content="Vizhai Nilam builds focused, privacy-friendly mobile apps and games. Explore Okin the Lamplighter, The Snake, ExpensO and more.">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+  :root {
+    --pearl:#f7fbf8; --mist:#e6f2eb; --mist2:#cfe6da;
+    --ink:#0d2a23; --muted:#40594f; --line:#c3dccf; --card:#ffffff;
+    --emerald:#0e8a64; --deep:#0a5c45; --night:#073b2e; --gold:#f2c14e;
+    --shadow:0 1px 2px rgba(10,92,69,.08), 0 12px 28px rgba(10,92,69,.12);
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--pearl); color:var(--ink); line-height:1.6; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
+
+  /* nav: light */
+  header.nav { position:sticky; top:0; z-index:10; backdrop-filter:saturate(1.3) blur(12px); background:rgba(247,251,248,.9); border-bottom:1px solid var(--line); }
+  .nav .wrap { display:flex; align-items:center; justify-content:space-between; height:60px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px; text-decoration:none; color:var(--deep); }
+  .brand img { width:34px; height:34px; display:block; }
+  .links a { text-decoration:none; color:var(--muted); font-weight:600; margin-left:22px; font-size:.95em; }
+  .links a:hover { color:var(--deep); }
+
+  /* hero: light on the left, a slim emerald panel on the right */
+  .hero { position:relative; overflow:hidden; background:linear-gradient(120deg,var(--pearl) 0%,var(--mist) 62%,var(--mist) 100%); }
+  .hero:after { content:""; position:absolute; top:0; bottom:0; right:0; width:34%; background:linear-gradient(135deg,#064634 0%,#0a7a5a 60%,#12a77c 100%); clip-path:polygon(32% 0,100% 0,100% 100%,0 100%); }
+  .hero .wrap { position:relative; z-index:2; padding:42px 20px 64px; }
+  .hero-text { max-width:620px; }
+  .hero-logo { position:absolute; z-index:3; right:56px; top:50%; transform:translateY(-50%); width:150px; height:150px; filter:drop-shadow(0 12px 22px rgba(0,0,0,.35)); }
+  .eyebrow { display:inline-block; font-size:.8em; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:var(--deep); background:#fff; border:1px solid var(--line); padding:5px 12px; border-radius:999px; }
+  h1 { font-size:clamp(2.2rem,6vw,3.6rem); line-height:1.08; margin:16px 0 14px; letter-spacing:-1px; max-width:16ch; color:var(--ink); }
+  h1 span { color:var(--emerald); }
+  .lead { font-size:1.12rem; color:var(--muted); max-width:52ch; margin:0 0 26px; }
+  .btn { display:inline-block; padding:13px 26px; border-radius:12px; font-weight:700; text-decoration:none; transition:transform .15s, box-shadow .15s; }
+  .btn.primary { background:var(--deep); color:#fff; box-shadow:0 8px 20px rgba(10,92,69,.25); }
+  .btn:hover { transform:translateY(-2px); }
+  .stats { display:flex; flex-wrap:wrap; gap:30px; margin-top:36px; }
+  .stat b { display:block; font-size:1.5rem; letter-spacing:-.5px; color:var(--deep); }
+  .stat span { color:var(--muted); font-size:.9em; }
+
+  section { padding:64px 0; }
+  .alt { background:var(--mist); border-top:1px solid var(--line); }
+  h2 { font-size:clamp(1.6rem,4vw,2.2rem); letter-spacing:-.5px; margin:0 0 8px; color:var(--ink); }
+  .sec-sub { color:var(--muted); margin:0 0 30px; max-width:60ch; }
+
+  /* app cards */
+  .apps { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:22px; }
+  .app { display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line); border-radius:20px; overflow:hidden; text-decoration:none; box-shadow:var(--shadow); transition:transform .2s, border-color .2s; }
+  .app:hover { transform:translateY(-5px); border-color:var(--emerald); }
+  .art { height:160px; display:grid; place-items:center; background:linear-gradient(160deg,var(--mist) 0%, #fff 100%); border-bottom:1px solid var(--line); }
+  .art img { width:100px; height:100px; border-radius:22px; box-shadow:0 10px 24px rgba(10,92,69,.22); display:block; }
+  .app.okin .art { background:linear-gradient(160deg,#1c1530,#3a2a52); }
+  .body { padding:22px 22px 24px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .tag { align-self:flex-start; font-size:.72em; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:var(--deep); background:var(--mist); padding:3px 10px; border-radius:999px; }
+  .tag.soon { background:var(--gold); color:#3b2a00; }
+  .app h3 { margin:2px 0 0; font-size:1.3rem; letter-spacing:-.3px; }
+  .app p { margin:0; color:var(--muted); }
+  .go { margin-top:auto; padding-top:10px; font-weight:700; color:var(--emerald); }
+  .go span { transition:margin .2s; }
+  .app:hover .go span { margin-left:6px; }
+
+  /* values */
+  .vals { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:18px; }
+  .val { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; }
+  .ico { width:42px; height:42px; border-radius:12px; display:grid; place-items:center; font-size:20px; background:var(--mist); margin-bottom:12px; }
+  .val b { display:block; margin-bottom:4px; font-size:1.05rem; }
+  .val p { margin:0; color:var(--muted); font-size:.95em; }
+
+  footer { padding:24px 0 34px; color:#e3f6ee; font-size:.88em; background:linear-gradient(135deg,#064634 0%,#0a7a5a 60%,#12a77c 100%); }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:10px 24px; justify-content:space-between; align-items:center; }
+  footer .brand { color:#fff; }
+  footer .xlink { color:#fff; font-weight:700; text-decoration:none; border-bottom:2px solid #f2c14e; padding-bottom:1px; }
+  footer .xlink:hover { color:#f2c14e; }
+  footer .brand img { width:26px; height:26px; }
+
+  /* wide soft rings, like ripples on water or fields seen from above */
+  .hero:after { background:radial-gradient(circle at 100% 0,transparent 120px 176px,rgba(255,255,255,0.070) 176px 232px,transparent 232px 288px,rgba(255,255,255,0.055) 288px 344px,transparent 344px 400px,rgba(255,255,255,0.039) 400px 456px,transparent 456px 512px,rgba(255,255,255,0.024) 512px 568px),linear-gradient(135deg,#064634 0%,#0a7a5a 60%,#12a77c 100%); }
+  footer { background:radial-gradient(circle at 100% 100%,transparent 120px 176px,rgba(255,255,255,0.060) 176px 232px,transparent 232px 288px,rgba(255,255,255,0.047) 288px 344px,transparent 344px 400px,rgba(255,255,255,0.034) 400px 456px,transparent 456px 512px,rgba(255,255,255,0.020) 512px 568px),linear-gradient(135deg,#064634 0%,#0a7a5a 60%,#12a77c 100%); }
+  #apps { background:radial-gradient(circle at 100% 0,transparent 120px 176px,rgba(14,138,100,0.085) 176px 232px,transparent 232px 288px,rgba(14,138,100,0.066) 288px 344px,transparent 344px 400px,rgba(14,138,100,0.034) 400px 456px,transparent 456px 512px,rgba(14,138,100,0.020) 512px 568px),var(--pearl); }
+  .alt { background:radial-gradient(circle at 0 100%,transparent 120px 176px,rgba(14,138,100,0.085) 176px 232px,transparent 232px 288px,rgba(14,138,100,0.066) 288px 344px,transparent 344px 400px,rgba(14,138,100,0.034) 400px 456px,transparent 456px 512px,rgba(14,138,100,0.020) 512px 568px),var(--mist); }
+
+  .hero { background:radial-gradient(circle at 0 0,transparent 110px 162px,rgba(14,138,100,0.085) 162px 214px,transparent 214px 266px,rgba(14,138,100,0.066) 266px 318px,transparent 318px 370px,rgba(14,138,100,0.048) 370px 422px,transparent 422px 474px,rgba(14,138,100,0.029) 474px 526px),linear-gradient(120deg,var(--pearl) 0%,var(--mist) 62%,var(--mist) 100%); }
+
+  @media (max-width:520px){ .nav .links a:last-child { display:none; } }
+  @media (max-width:760px){
+    .hero:after { width:100%; top:auto; height:90px; clip-path:none; background:linear-gradient(135deg,#064634 0%,#0a7a5a 60%,#12a77c 100%) !important; }
+    .hero .wrap { padding:34px 20px 120px; }
+    .hero-logo { top:auto; bottom:-8px; right:20px; transform:none; width:96px; height:96px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="images/logo.svg" alt="" width="34" height="34"> Vizhai Nilam</a>
+    <nav class="links"><a href="#apps">Apps</a><a href="#about">About</a><a href="https://x.com/vizhai_nilam" target="_blank" rel="noopener" aria-label="Vizhai Nilam on X">@vizhai_nilam</a></nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <span class="eyebrow">Independent app developer</span>
+        <h1>Small apps, <span>built with care.</span></h1>
+        <p class="lead">I design and build focused mobile apps and games: simple to use, quick to start, and respectful of your privacy. No sign-ups, no clutter.</p>
+        <a class="btn primary" href="#apps">Explore my apps</a>
+        <div class="stats">
+          <div class="stat"><b>3</b><span>apps and counting</span></div>
+          <div class="stat"><b>On-device</b><span>your data stays with you</span></div>
+          <div class="stat"><b>100%</b><span>independent</span></div>
+        </div>
+      </div>
+    </div>
+    <img class="hero-logo" src="images/logo.svg" alt="Vizhai Nilam logo" width="150" height="150">
+  </div>
+
+  <section id="apps">
+    <div class="wrap">
+      <h2>My apps</h2>
+      <p class="sec-sub">Tap an app to see what it does and find its download link and privacy policy.</p>
+      <div class="apps">
+
+        <a class="app" href="https://expenso.vizhai-nilam.co.in/" aria-label="Open the ExpensO page">
+          <div class="art"><img src="images/expenso-icon.png" alt="ExpensO app icon" width="100" height="100"></div>
+          <div class="body">
+            <span class="tag">Finance · Android</span>
+            <h3>ExpensO</h3>
+            <p>The Expense Organiser: a private, offline-first money tracker for accounts, budgets and savings goals. No cloud account needed.</p>
+            <div class="go">View the app <span>→</span></div>
+          </div>
+        </a>
+
+        <a class="app" href="https://snake-rtro.vizhai-nilam.co.in/" aria-label="Open The Snake page">
+          <div class="art"><img src="images/the-snake-icon.svg" alt="The Snake app icon" width="100" height="100"></div>
+          <div class="body">
+            <span class="tag">Game · Android</span>
+            <h3>The Snake</h3>
+            <p>A retro take on the classic Snake, with 30 challenge levels, a daily challenge, snake skins and colour themes. Free, with no account.</p>
+            <div class="go">View the game <span>→</span></div>
+          </div>
+        </a>
+
+        <a class="app okin" href="https://okinthelamplighter.vizhai-nilam.co.in/" aria-label="Open the Okin the Lamplighter page">
+          <div class="art"><img src="images/okin-icon.png" alt="Okin the Lamplighter game icon" width="100" height="100"></div>
+          <div class="body">
+            <span class="tag soon">Game · Coming soon</span>
+            <h3>Okin the Lamplighter</h3>
+            <p>A pixel-art platformer. Help young miner Okin relight the lamps of a lost mountain city across ten long levels. Coming soon to Android.</p>
+            <div class="go">Peek at the game <span>→</span></div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="alt">
+    <div class="wrap">
+      <h2>How I build</h2>
+      <p class="sec-sub">A few principles that every app follows.</p>
+      <div class="vals">
+        <div class="val"><div class="ico">🔒</div><b>Privacy first</b><p>Your data stays on your device. Apps ask only for what they truly need.</p></div>
+        <div class="val"><div class="ico">⚡</div><b>Fast and light</b><p>Quick to open, small to install, and easy on your battery.</p></div>
+        <div class="val"><div class="ico">🎯</div><b>Focused design</b><p>Each app does one thing well, with no clutter or confusing menus.</p></div>
+        <div class="val"><div class="ico">🤝</div><b>Open to feedback</b><p>Suggestions and bug reports shape every update.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="images/logo.svg" alt="" width="26" height="26"> © Vizhai Nilam</a>
+    <a class="xlink" href="https://x.com/vizhai_nilam" target="_blank" rel="noopener">Follow on X: @vizhai_nilam</a>
+    <span>Google Play and the Google Play logo are trademarks of Google LLC.</span>
+  </div>
+</footer>
+
+</body>
+</html>
