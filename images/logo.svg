@@ -1,8 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Vizhai Nilam logo">
-  <defs><clipPath id="tile"><rect width="64" height="64" rx="15"/></clipPath></defs>
-  <rect width="64" height="64" rx="15" fill="#0a5c45"/>
-  <path d="M0 40 L64 22 V64 H0Z" fill="#e8f3ec" opacity=".14" clip-path="url(#tile)"/>
-  <path d="M15 17 L32 47 L49 17" fill="none" stroke="#f4faf6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="32" cy="15" r="5.5" fill="#f2c14e"/>
-  <path d="M10 54 H54" stroke="#f2c14e" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MoT Tech logo">
+  <rect width="64" height="64" rx="15" fill="#0f2a47"/>
+  <rect x="2.6" y="2.6" width="58.8" height="58.8" rx="12.6" fill="none" stroke="#d8b55f" stroke-width=".9"/>
+  <path fill="#f5f1e6" d="M6.75 40 V24 H11.55 L17 32.6 L22.45 24 H27.25 V40 H22.55 V31.4 L18.35 38.2 H15.65 L11.45 31.4 V40 Z"/>
+  <path fill="#d8b55f" fill-rule="evenodd" d="M28.45 34.4 a6.25 5.95 0 1 0 12.5 0 a6.25 5.95 0 1 0 -12.5 0 Z M31.6 34.4 a3.1 2.85 0 1 0 6.2 0 a3.1 2.85 0 1 0 -6.2 0 Z"/>
+  <path fill="#f5f1e6" d="M42.75 24 H57.25 V28.2 H52.65 V40 H47.65 V28.2 H42.75 Z"/>
 </svg>
